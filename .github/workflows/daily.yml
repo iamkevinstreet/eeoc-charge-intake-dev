@@ -5,7 +5,7 @@
 ########################################################################
 # Author:            Kevin Street
 # Created on:        2026-11-09
-# Last modified on:  2026-12-03
+# Last modified on:  2026-12-06
 #
 # Runs the charge warehouse every day. On DuckDB: each DAG end to end
 # through Airflow, both loads and the build, then the docs site, kept as
@@ -16,6 +16,10 @@
 # is stored: AWS through the platform's role, for main only; Snowflake
 # as the service user that trusts the job's environment, which only
 # main may use. Anything that names an account is a secret.
+#
+# Every job checks the permitted hours first, and does not start when it
+# could still be running on a weekday between 7:00 AM and 5:00 PM in
+# Chicago.
 
 name: daily
 
@@ -44,6 +48,10 @@ jobs:
     env:
       RUNTIME__DLTHUB_TELEMETRY: "false"
     steps:
+      - uses: iamkevinstreet/utils/hours@e952d0f4140e05a131fabb2583c5ce272373012f  # v0.8.3
+        with:
+          minutes: 30
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
@@ -119,6 +127,10 @@ jobs:
       DATABRICKS_CATALOG: ${{ vars.DATABRICKS_CATALOG }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
     steps:
+      - uses: iamkevinstreet/utils/hours@e952d0f4140e05a131fabb2583c5ce272373012f  # v0.8.3
+        with:
+          minutes: 30
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
@@ -158,6 +170,10 @@ jobs:
       SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
       SNOWFLAKE_DATABASE: ${{ vars.SNOWFLAKE_DATABASE }}
     steps:
+      - uses: iamkevinstreet/utils/hours@e952d0f4140e05a131fabb2583c5ce272373012f  # v0.8.3
+        with:
+          minutes: 30
+
       - name: Keep the account out of the log in either case, as GitHub matches a secret exactly
         working-directory: .  # warehouse/ exists only after the checkout below
         run: |
@@ -201,6 +217,10 @@ jobs:
       SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
       SNOWFLAKE_DATABASE: ${{ vars.SNOWFLAKE_DATABASE }}
     steps:
+      - uses: iamkevinstreet/utils/hours@e952d0f4140e05a131fabb2583c5ce272373012f  # v0.8.3
+        with:
+          minutes: 30
+
       - name: Keep the account out of the log in either case, as GitHub matches a secret exactly
         working-directory: .  # warehouse/ exists only after the checkout below
         run: |
