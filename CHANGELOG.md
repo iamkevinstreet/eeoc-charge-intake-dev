@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **The toolkit, v0.8.0 to v0.8.5.** Every `kds-*` package, in the backend and in the warehouse,
+  moves to utils v0.8.5, and the three checks the workflows take from it (hours, licences,
+  sign-offs) move with them, so the project pins one commit of the toolkit. Nothing in this
+  project's code changes for it, and no other locked package moves.
 - **The daily run publishes only what passed.** The Databricks and Snowflake jobs now wait for the
   DuckDB job, which loads, builds and tests everything first, so a night whose data fails a test
   replaces nothing on either platform. The README says how fresh the warehouse is, that nothing in

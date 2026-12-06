@@ -50,7 +50,7 @@ jobs:
     env:
       RUNTIME__DLTHUB_TELEMETRY: "false"
     steps:
-      - uses: iamkevinstreet/utils/hours@e952d0f4140e05a131fabb2583c5ce272373012f  # v0.8.3
+      - uses: iamkevinstreet/utils/hours@2377aec758c7995a8affabbd64575d6265d4dba8  # v0.8.5
         with:
           minutes: 30
 
@@ -130,7 +130,7 @@ jobs:
       DATABRICKS_CATALOG: ${{ vars.DATABRICKS_CATALOG }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
     steps:
-      - uses: iamkevinstreet/utils/hours@e952d0f4140e05a131fabb2583c5ce272373012f  # v0.8.3
+      - uses: iamkevinstreet/utils/hours@2377aec758c7995a8affabbd64575d6265d4dba8  # v0.8.5
         with:
           minutes: 30
 
@@ -174,7 +174,7 @@ jobs:
       SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
       SNOWFLAKE_DATABASE: ${{ vars.SNOWFLAKE_DATABASE }}
     steps:
-      - uses: iamkevinstreet/utils/hours@e952d0f4140e05a131fabb2583c5ce272373012f  # v0.8.3
+      - uses: iamkevinstreet/utils/hours@2377aec758c7995a8affabbd64575d6265d4dba8  # v0.8.5
         with:
           minutes: 30
 
@@ -221,7 +221,7 @@ jobs:
       SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
       SNOWFLAKE_DATABASE: ${{ vars.SNOWFLAKE_DATABASE }}
     steps:
-      - uses: iamkevinstreet/utils/hours@e952d0f4140e05a131fabb2583c5ce272373012f  # v0.8.3
+      - uses: iamkevinstreet/utils/hours@2377aec758c7995a8affabbd64575d6265d4dba8  # v0.8.5
         with:
           minutes: 30
 

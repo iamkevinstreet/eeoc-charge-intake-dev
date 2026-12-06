@@ -60,7 +60,7 @@ jobs:
       GITLEAKS_VERSION: 8.30.1
       GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
     steps:
-      - uses: iamkevinstreet/utils/hours@e952d0f4140e05a131fabb2583c5ce272373012f  # v0.8.3
+      - uses: iamkevinstreet/utils/hours@2377aec758c7995a8affabbd64575d6265d4dba8  # v0.8.5
         with:
           minutes: 20
 
@@ -106,7 +106,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: iamkevinstreet/utils/hours@e952d0f4140e05a131fabb2583c5ce272373012f  # v0.8.3
+      - uses: iamkevinstreet/utils/hours@2377aec758c7995a8affabbd64575d6265d4dba8  # v0.8.5
         with:
           minutes: 15
 
@@ -145,7 +145,7 @@ jobs:
     env:
       RUNTIME__DLTHUB_TELEMETRY: "false"
     steps:
-      - uses: iamkevinstreet/utils/hours@e952d0f4140e05a131fabb2583c5ce272373012f  # v0.8.3
+      - uses: iamkevinstreet/utils/hours@2377aec758c7995a8affabbd64575d6265d4dba8  # v0.8.5
         with:
           minutes: 20
 
@@ -190,7 +190,7 @@ jobs:
       run:
         working-directory: warehouse
     steps:
-      - uses: iamkevinstreet/utils/hours@e952d0f4140e05a131fabb2583c5ce272373012f  # v0.8.3
+      - uses: iamkevinstreet/utils/hours@2377aec758c7995a8affabbd64575d6265d4dba8  # v0.8.5
         with:
           minutes: 20
 
@@ -219,7 +219,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: iamkevinstreet/utils/hours@e952d0f4140e05a131fabb2583c5ce272373012f  # v0.8.3
+      - uses: iamkevinstreet/utils/hours@2377aec758c7995a8affabbd64575d6265d4dba8  # v0.8.5
         with:
           minutes: 15
 
@@ -242,13 +242,13 @@ jobs:
           uv sync --project warehouse --locked --all-groups
 
       - name: Licences of the backend's dependencies and the frontend's
-        uses: iamkevinstreet/utils/licences@e952d0f4140e05a131fabb2583c5ce272373012f  # v0.8.3
+        uses: iamkevinstreet/utils/licences@2377aec758c7995a8affabbd64575d6265d4dba8  # v0.8.5
         with:
           python: uv run --project backend --no-sync python
           npm-lock: frontend/package-lock.json
 
       - name: Licences of the warehouse's dependencies
-        uses: iamkevinstreet/utils/licences@e952d0f4140e05a131fabb2583c5ce272373012f  # v0.8.3
+        uses: iamkevinstreet/utils/licences@2377aec758c7995a8affabbd64575d6265d4dba8  # v0.8.5
         with:
           python: uv run --project warehouse --no-sync python
           reviewed: warehouse/config/licences.toml
