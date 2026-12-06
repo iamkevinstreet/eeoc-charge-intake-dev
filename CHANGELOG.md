@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **The daily run publishes only what passed.** The Databricks and Snowflake jobs now wait for the
+  DuckDB job, which loads, builds and tests everything first, so a night whose data fails a test
+  replaces nothing on either platform. The README says how fresh the warehouse is, that nothing in
+  it is real time, and what a run that stops part way leaves.
+- **What "made up" covers.** `data/README.md` says how the charges, people and companies are
+  generated and that a name can match a real one by chance, where it said none belongs to anyone
+  real. The warehouse's README no longer names who it is for.
 - **Permitted hours.** Every workflow job starts with the toolkit's hours check (utils v0.8.3) and
   has a timeout, so nothing starts when it could still be running on a weekday between 7:00 AM and
   5:00 PM in Chicago. Dependabot's weekly updates open on Saturday at 6:00 AM, Chicago time.

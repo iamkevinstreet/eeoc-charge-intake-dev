@@ -7,11 +7,13 @@
 # Created on:        2026-11-09
 # Last modified on:  2026-12-06
 #
-# Runs the charge warehouse every day. On DuckDB: each DAG end to end
-# through Airflow, both loads and the build, then the docs site, kept as
-# an artifact and, from main, copied to the lake under this project's
-# prefix by date. On Databricks: both loads and the build. On Snowflake:
-# both loads, then the build, each job its own service user. AWS and
+# Runs the charge warehouse every day. On DuckDB first: each DAG end to
+# end through Airflow, both loads and the build with every test, then
+# the docs site, kept as an artifact and, from main, copied to the lake
+# under this project's prefix by date. Only when that job passes, on
+# Databricks: both loads and the build; and on Snowflake: both loads,
+# then the build, each job its own service user. So a night whose data
+# fails a test replaces nothing on either platform. AWS and
 # Snowflake are reached with GitHub's OIDC token, so no key for either
 # is stored: AWS through the platform's role, for main only; Snowflake
 # as the service user that trusts the job's environment, which only
@@ -112,6 +114,7 @@ jobs:
             "s3://${BUCKET}/eeoc-charge-intake/docs/${day}/index.html"
 
   databricks:
+    needs: duckdb
     if: vars.DATABRICKS_CATALOG != ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -153,6 +156,7 @@ jobs:
         run: make build
 
   snowflake-load:
+    needs: duckdb
     if: vars.SNOWFLAKE_DATABASE != ''
     runs-on: ubuntu-latest
     timeout-minutes: 30

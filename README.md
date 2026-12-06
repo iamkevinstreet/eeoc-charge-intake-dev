@@ -227,6 +227,17 @@ still be running when those hours begin, with 15 minutes kept in reserve. The da
 start cannot carry it into those hours. Dependabot opens its weekly updates on Saturday at 6:00 AM,
 and the workflow that lands them runs at 09:17 UTC on weekdays, 3:17 or 4:17 AM in Chicago.
 
+How fresh the data is: the warehouse is refreshed once a day, at night in Chicago, and nothing here
+is real time. A night's run loads, builds and tests everything on DuckDB first, and the Databricks
+and Snowflake jobs start only when that passes, so data that fails a test replaces nothing on
+either. The copy in the lake is written under the day's date after the tests pass, and earlier
+days stay as they were. On each platform dbt rebuilds one table at a time, so a run that stops part
+way can leave some tables a day newer than others until the next run finishes; no page or app
+reads those tables. When each run last finished is on the
+[daily workflow's page](https://github.com/iamkevinstreet/eeoc-charge-intake/actions/workflows/daily.yml).
+The EEOC's Table E1a is read from the EEOC's site on each run and changes when the EEOC publishes a
+new year, about once a year; the review exports change when a live evaluation is run by hand.
+
 What this does not control: GitHub may start a scheduled workflow late, which the check allows for;
 Dependabot opens a security update when an advisory appears, at any hour; CodeQL's scan is a
 security control and is left out; and nothing on GitHub stops a push.

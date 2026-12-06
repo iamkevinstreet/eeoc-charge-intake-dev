@@ -4,7 +4,7 @@
 [![codeql](https://github.com/iamkevinstreet/eeoc-charge-intake/actions/workflows/codeql.yml/badge.svg)](https://github.com/iamkevinstreet/eeoc-charge-intake/actions/workflows/codeql.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](../LICENSE)
 
-Every reviewed charge as facts, bridges and dimensions, beside the EEOC's national charge statistics: dlt loads the review exports and the EEOC's tables, dbt models them, and Airflow schedules both. For legal businesses.
+Every reviewed charge as facts, bridges and dimensions, beside the EEOC's national charge statistics: dlt loads the review exports and the EEOC's tables, dbt models them, and Airflow schedules both.
 
 These are the repository's data layers, in a folder of their own beside the review app. Run every
 command below from this folder.

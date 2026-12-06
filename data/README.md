@@ -1,6 +1,8 @@
 # data
 
-Everything here is made up. No charge, person or company belongs to anyone real.
+Everything here is made up: a seeded generator writes every charge, person and company from short
+word lists, and nothing is drawn from a real record. A name built that way can match a real
+person's or company's by chance, and any such match is a coincidence.
 
 | Path | What it holds | Committed |
 | --- | --- | --- |
